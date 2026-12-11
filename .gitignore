@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+run.log
+benchmarks/**/results.md
+benchmarks/**/skdata/
