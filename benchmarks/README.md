@@ -70,7 +70,7 @@ Três aprendizes binários: o SQQNN (l2 = 1e-3), regressão logística L2, e um 
 - LP podado não ajudou; no conjunto difícil piorou porque reetiquetou 64% do treino.
 - CC/ECC só ajudaram no yeast (+4 pontos de acurácia exata). RAkEL ficou parecido com o BR.
 - Custo: LP com logística em ~1.200 classes levou 66 s por fold, BR 1,2 s. LP com OvO nem rodou (~7 × 10⁵ modelos).
-- O gerador sintético sorteia os rótulos quase independentes, então as combinações raras dele são raras por acaso. Rótulos de ODS devem ter bem mais estrutura. O yeast, que é real, aponta pra mesma direção na acurácia exata.
+- O gerador sintético sorteia os rótulos quase independentes, então as combinações raras dele são raras por acaso. Rótulos reais costumam ter bem mais estrutura. O yeast, que é real, aponta pra mesma direção na acurácia exata.
 
 ### C. Vazamento ao construir a estrutura com todos os dados
 

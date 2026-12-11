@@ -27,7 +27,7 @@ Aqui pode haver ganho sobre o one-vs-rest porque os zeros mudam os subconjuntos 
 
 Aqui o código sai dos dados. O DECOC (Pujol et al. 2006) divide as classes recursivamente em dois grupos que maximizam um critério de discriminabilidade e usa cada divisão como coluna, o que dá uma matriz compacta de K−1 colunas. O subclass ECOC (Escalera et al. 2008) pega uma classe que o aprendiz não consegue separar, clusteriza em subclasses e trata cada subclasse como classe nova no código; foi feito pensando em aprendiz linear. O ECOC-ONE parte de um código inicial e vai adicionando coluna para o par de classes mais confundido na validação.
 
-O subclass ECOC é a versão publicada do seu "K-means nas classes difíceis", então vale citar. Pro SQQNN ele é o mais interessante dos três, porque o polinômio aditivo sem termos cruzados vai mal em classe multimodal e quebrar a classe em subclasses é a correção clássica. Os outros dois constroem árvores a partir dos dados e se sobrepõem bastante com o que está em [arvores.md](arvores.md).
+O subclass ECOC é o nome na literatura pra rodar K-means nas classes difíceis e tratar os clusters como classes. Pro SQQNN ele é o mais interessante dos três, porque o polinômio aditivo sem termos cruzados vai mal em classe multimodal e quebrar a classe em subclasses é a correção clássica. Os outros dois constroem árvores a partir dos dados e se sobrepõem bastante com o que está em [arvores.md](arvores.md).
 
 - Pujol, Radeva & Vitrià 2006, *Discriminant ECOC*, IEEE TPAMI: https://pubmed.ncbi.nlm.nih.gov/16724594
 - Escalera, Tax, Pujol, Radeva & Duin 2008, subclass ECOC, IEEE TPAMI: https://pubmed.ncbi.nlm.nih.gov/18421109
@@ -37,7 +37,7 @@ O subclass ECOC é a versão publicada do seu "K-means nas classes difíceis", e
 
 O código mais curto possível: ⌈log₂K⌉ colunas, cada classe com uma sequência de bits diferente. Não corrige erro nenhum, mas usa o mínimo de modelos. Bautista et al. procuram (com algoritmo genético) quais atribuições de bits são mais fáceis pro aprendiz.
 
-É o seu código de 5 qubits. Com o SQQNN herda o problema do ECOC denso e ainda com menos colunas, ou seja, uma mistura de posto baixo do one-vs-rest. Faria sentido só se cada avaliação de circuito fosse muito cara, e mesmo assim uma árvore balanceada também dá log₂K avaliações e treina em subconjuntos.
+É o caso de um circuito de n qubits lido pelos 2^n estados da base. Com o SQQNN herda o problema do ECOC denso e ainda com menos colunas, ou seja, uma mistura de posto baixo do one-vs-rest. Faria sentido só se cada avaliação de circuito fosse muito cara, e mesmo assim uma árvore balanceada também dá log₂K avaliações e treina em subconjuntos.
 
 Benchmark (digits PCA16, 4 bits): SQQNN 66,2, logística 67,4, circuito 86,3, contra one-vs-rest 91,9 / 93,8 / 96,3. Perdeu 26 pontos com os lineares e 10 com o circuito. Atribuir as palavras pela matriz de confusão (classes mais confundidas com palavras mais distantes) não ajudou: 62,9 / 61,5 / 86,3. Cada bit continua sendo um problema difícil, um grupo grande de classes contra outro, pra um modelo linear ou de um qubit, e reordenar as palavras não muda isso.
 
