@@ -31,7 +31,7 @@ Tem a vantagem de treinar em subconjuntos cada vez menores e mapear direto em ci
 
 A própria árvore é aprendida. O Binary Hierarchical Classifier (Kumar, Ghosh & Crawford) divide as classes recursivamente em duas metaclasses junto com um extrator de features de Fisher pra cada divisão. As label embedding trees (Bengio, Weston & Grangier) rodam o one-vs-rest primeiro e clusterizam a matriz de confusão (espectral) pra que classes que se confundem desçam pelo mesmo ramo, e o custo de predição fica logarítmico em K. Do lado quântico, o Tree AdaBoost por distância de traço (2026) escolhe cada divisão maximizando a distância de traço entre os estados médios codificados, e o "Divide et impera" (2026) compara árvore de decisão binária com OvO e OvR num modelo binário quântico.
 
-É a sua árvore bottom-up. Cada divisão é um problema binário, e a escolha das divisões pode ser feita com critério clássico barato (razão de Fisher nas features, ou clusterizar a matriz de confusão de um one-vs-rest). O "Divide et impera" achou que a estratégia quase não muda a acurácia média e que a árvore tem o menor custo. O "≈100%" do artigo do Tree AdaBoost é em benchmark pequeno e simulado, então eu não levaria muito a sério.
+É a árvore bottom-up guiada pela confusão. Cada divisão é um problema binário, e a escolha das divisões pode ser feita com critério clássico barato (razão de Fisher nas features, ou clusterizar a matriz de confusão de um one-vs-rest). O "Divide et impera" achou que a estratégia quase não muda a acurácia média e que a árvore tem o menor custo. O "≈100%" do artigo do Tree AdaBoost é em benchmark pequeno e simulado, então eu não levaria muito a sério.
 
 Benchmark: uma árvore gulosa guiada pela confusão, com nós SQQNN, deu 94,6 no digits completo contra 93,4 do one-vs-rest, mas ficou uns 10 pontos abaixo dele no digits com 300 amostras (79,5 contra 89,3) e num conjunto sintético de 20 classes (75,0 contra 84,6). Construir a árvore com todos os dados antes da validação cruzada inflou o resultado em 0 no digits e +1,3 no sintético.
 
@@ -44,7 +44,7 @@ Benchmark: uma árvore gulosa guiada pela confusão, com nós SQQNN, deu 94,6 no
 
 Põe as classes como folhas de uma chave de torneio balanceada. Cada nó interno é uma "partida" binária entre os vencedores das duas subárvores. O treino vai de baixo pra cima: um nó só treina com exemplos cuja classe verdadeira está na sua subárvore e que os nós de baixo encaminharam certo, então cada nó aprende com a distribuição que vai ver no teste. Beygelzimer, Langford & Ravikumar provam que a filter tree é consistente (a árvore ingênua não é) e que o arrependimento multiclasse fica no máximo log₂K vezes o binário. Os torneios com correção de erro toleram uma fração constante de erros binários com custo O(log₂K).
 
-É a versão com garantia teórica da "árvore de decisão binária". Predição barata, log₂K circuitos. O ponto fraco com solver de forma fechada em dataset pequeno é que o filtro pode deixar os nós de cima quase sem dado. Valeria tentar se a abordagem de árvore se mostrar boa e você quiser uma garantia pra escrever.
+É a versão com garantia teórica da "árvore de decisão binária". Predição barata, log₂K circuitos. O ponto fraco com solver de forma fechada em dataset pequeno é que o filtro pode deixar os nós de cima quase sem dado. Não rodei no benchmark.
 
 - Beygelzimer, Langford & Ravikumar 2009, *Error-Correcting Tournaments*: https://arxiv.org/abs/0902.3176
 - *Multiclass Classification with Filter Trees*: https://hunch.net/~jl/projects/reductions/mc_to_b/invertedTree.pdf
